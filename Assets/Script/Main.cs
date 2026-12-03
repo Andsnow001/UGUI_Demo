@@ -7,8 +7,11 @@ public class Main : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        TipPanel tipPanel= UIManager.Instance.ShowPanel<TipPanel>();
-        tipPanel.ChangeInfo("第一次参加测试");
+        //TipPanel tipPanel= UIManager.Instance.ShowPanel<TipPanel>();
+        //tipPanel.ChangeInfo("第一次参加测试");
+
+        //显示登录面板
+        UIManager.Instance.ShowPanel<LoginPanel>();
     }
 
     // Update is called once per frame

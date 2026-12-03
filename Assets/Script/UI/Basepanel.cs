@@ -8,7 +8,7 @@ public abstract class Basepanel : MonoBehaviour
 {
     //控制淡入淡出
     private CanvasGroup canvasGroup;
-    private float alphaSpeed = 10;
+    private float alphaSpeed = 30;
 
     private bool isShow;
 
