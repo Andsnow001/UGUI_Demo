@@ -13,5 +13,5 @@ public class LoginData
 
     //服务器相关数据
     //-1代表没有选择服务器，0代表第一个服务器，1代表第二个服务器
-    public int serverId = 0;
+    public int serverId = -1;
 }

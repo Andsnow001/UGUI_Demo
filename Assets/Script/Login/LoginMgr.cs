@@ -10,8 +10,15 @@ public class LoginMgr
     public static LoginData LoginData => loginData;
 
     private static RegisterData registerData;
+    public static RegisterData RegisterData => registerData;
 
     private static LoginMgr instance = new LoginMgr();
+
+    //服务器数据
+    private List<ServerInfo> serverData;
+
+    public List<ServerInfo> ServerData => serverData; 
+
     public static LoginMgr Instance
     {
         get
@@ -23,19 +30,34 @@ public class LoginMgr
             return instance;
         }
     }
-   public static RegisterData RegisterData => registerData;
     private LoginMgr()
     {
         //用Json管理器去管理，读取对应的数据
         loginData = JsonMgr.Instance.LoadData<LoginData>("LoginData");
 
         registerData = JsonMgr.Instance.LoadData<RegisterData>("RegisterData");
+
+        serverData = JsonMgr.Instance.LoadData<List<ServerInfo>>("ServerInfo");
+
+
     }
 
     public void SaveLoginData()
     {
         JsonMgr.Instance.SaveData(loginData, "LoginData");
     }
+
+    //清理登陆数据
+    public void ClearLoginData()
+    {
+        loginData.userName = "";
+        loginData.passWord = "";
+        loginData.isRemember = false;
+        loginData.isAutoLogin = false;
+        loginData.serverId = -1;
+        SaveLoginData();
+    }
+
 
     //存储注册数据
     public void SaveRegisterData()
@@ -57,7 +79,7 @@ public class LoginMgr
         }
     }
 
-    //验证用户名是否合法
+    //验证用户名和密码是否正确  
     public bool CheckUserName(string userName, string passWord)
     {
         if (registerData.registerInfo.ContainsKey(userName))

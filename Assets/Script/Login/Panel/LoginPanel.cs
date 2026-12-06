@@ -52,10 +52,9 @@ public class LoginPanel : Basepanel
                 LoginMgr.LoginData.isAutoLogin = togAutoLogin.isOn;
                 LoginMgr.Instance.SaveLoginData();
 
-                print(LoginMgr.LoginData.serverId+"服务器ID");
 
                 //跳转到服务器面板，-1代表没有进入过，直接进入选服务器面板否则进入serverpanel面板
-                if (LoginMgr.LoginData.serverId != -1)
+                if (LoginMgr.LoginData.serverId  >= 0)
                 {
                     //进入serverpanel面板
                     ServerPanel serverPanel = UIManager.Instance.ShowPanel<ServerPanel>();
@@ -66,7 +65,8 @@ public class LoginPanel : Basepanel
                 else
                 {
                     //进入选择服务器面板
-
+                    UIManager.Instance.HidePanel<LoginPanel>(false);
+                    ChooseServerPanel chooseServerPanel = UIManager.Instance.ShowPanel<ChooseServerPanel>();
                 }
             }
             else
@@ -130,8 +130,17 @@ public class LoginPanel : Basepanel
         if(togAutoLogin.isOn)
         {
             //自动登录
-            //UIManager.Instance.ShowPanel<MainPanel>();
-            //UIManager.Instance.HidePanel<LoginPane l>(false);
+            if(LoginMgr.Instance.CheckUserName(inputUserName.text, inputPassWord.text))
+            {
+                UIManager.Instance.ShowPanel<ServerPanel>();
+                UIManager.Instance.HidePanel<LoginPanel>(false);
+            }
+            else
+            {
+                TipPanel panel = UIManager.Instance.ShowPanel<TipPanel>();
+                panel.ChangeInfo("用户名或密码错误");
+                return;
+            }
         }
 
     }
@@ -142,5 +151,10 @@ public class LoginPanel : Basepanel
     {
         inputUserName.text = userName;
         inputPassWord.text = passWord;
+        LoginMgr.LoginData.isRemember = false;
+        LoginMgr.LoginData.isAutoLogin = false;
+
+        LoginMgr.LoginData.serverId = -1;
+        LoginMgr.Instance.SaveLoginData();
     }
 }

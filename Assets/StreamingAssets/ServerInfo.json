@@ -1,0 +1,158 @@
+[
+  {
+    "id": 1,
+    "name": "艾欧尼亚",
+    "state": 0,
+    "isNew": false
+  },
+  {
+    "id": 2,
+    "name": "艾泽拉斯",
+    "state": 1,
+    "isNew": false
+  },
+  {
+    "id": 3,
+    "name": "拉莱耶",
+    "state": 2,
+    "isNew": false
+  },
+  {
+    "id": 4,
+    "name": "影流",
+    "state": 3,
+    "isNew": false
+  },
+  {
+    "id": 5,
+    "name": "祖安",
+    "state": 4,
+    "isNew": true
+  },
+  {
+    "id": 6,
+    "name": "皮城",
+    "state": 0,
+    "isNew": false
+  },
+  {
+    "id": 7,
+    "name": "法兰要塞",
+    "state": 1,
+    "isNew": false
+  },
+  {
+    "id": 8,
+    "name": "不死聚落",
+    "state": 2,
+    "isNew": true
+  },
+  {
+    "id": 9,
+    "name": "环印城",
+    "state": 3,
+    "isNew": false
+  },
+  {
+    "id": 10,
+    "name": "迷迭森林",
+    "state": 4,
+    "isNew": false
+  },
+  {
+    "id": 11,
+    "name": "烟熏湖",
+    "state": 0,
+    "isNew": false
+  },
+  {
+    "id": 12,
+    "name": "恶魔遗迹",
+    "state": 1,
+    "isNew": true
+  },
+  {
+    "id": 13,
+    "name": "黄金树",
+    "state": 2,
+    "isNew": false
+  },
+  {
+    "id": 14,
+    "name": "宁姆格福",
+    "state": 3,
+    "isNew": false
+  },
+  {
+    "id": 15,
+    "name": "风暴城",
+    "state": 4,
+    "isNew": false
+  },
+  {
+    "id": 16,
+    "name": "源之宫",
+    "state": 0,
+    "isNew": false
+  },
+  {
+    "id": 17,
+    "name": "水生村",
+    "state": 1,
+    "isNew": false
+  },
+  {
+    "id": 18,
+    "name": "巨人大锅",
+    "state": 2,
+    "isNew": false
+  },
+  {
+    "id": 19,
+    "name": "洛斯里克",
+    "state": 3,
+    "isNew": false
+  },
+  {
+    "id": 20,
+    "name": "画中世界",
+    "state": 4,
+    "isNew": false
+  },
+  {
+    "id": 21,
+    "name": "幽影之地",
+    "state": 0,
+    "isNew": false
+  },
+  {
+    "id": 22,
+    "name": "古龙顶端",
+    "state": 1,
+    "isNew": false
+  },
+  {
+    "id": 23,
+    "name": "亚楠",
+    "state": 2,
+    "isNew": false
+  },
+  {
+    "id": 24,
+    "name": "交界地",
+    "state": 3,
+    "isNew": false
+  },
+  {
+    "id": 25,
+    "name": "盖立德",
+    "state": 4,
+    "isNew": false
+  },
+  {
+    "id": 26,
+    "name": "印斯茅斯",
+    "state": 0,
+    "isNew": false
+  }
+]

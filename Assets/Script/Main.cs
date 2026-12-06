@@ -9,7 +9,8 @@ public class Main : MonoBehaviour
     {
         //TipPanel tipPanel= UIManager.Instance.ShowPanel<TipPanel>();
         //tipPanel.ChangeInfo("第一次参加测试");
-
+        //现实背景
+        UIManager.Instance.ShowPanel<LoginBKPanel>();   
         //显示登录面板
         UIManager.Instance.ShowPanel<LoginPanel>();
     }
