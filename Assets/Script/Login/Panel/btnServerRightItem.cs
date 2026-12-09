@@ -25,9 +25,6 @@ public class btnServerRightItem : MonoBehaviour
             //改变登陆面板的服务器信息
             LoginMgr.LoginData.serverId = serverInfo.id -1;
             LoginMgr.Instance.SaveLoginData();
-            Debug.Log("修改后的 serverId：" + LoginMgr.LoginData.serverId);
-
-            LoginMgr.Instance.SaveLoginData();
             //控制服务器列表的显示
             UIManager.Instance.HidePanel<ChooseServerPanel>(false);
             ServerPanel serverPanel = UIManager.Instance.ShowPanel<ServerPanel>();
@@ -51,10 +48,6 @@ public class btnServerRightItem : MonoBehaviour
 
         SpriteAtlas sa = Resources.Load<SpriteAtlas>("Login"); 
         
-        Debug.Log(sa == null);
-        Debug.Log(sa.name);
-        Debug.Log(sa.spriteCount);
-
 
         switch (serverInfo.state)
         {

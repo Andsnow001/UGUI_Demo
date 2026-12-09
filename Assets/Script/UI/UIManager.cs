@@ -1,6 +1,4 @@
-using System.Collections;
 using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
 
 public class UIManager 
@@ -84,16 +82,7 @@ public class UIManager
     //获得面板
     public T GetPanel<T>() where T :Basepanel
     {
-        string panelname = typeof(T).Name;
-        if (panelDic.ContainsKey(panelname))
-        {
-            return panelDic.ContainsKey(panelname) as T ;
-        }
-        else
-        {
-            throw new System.Exception("未找到");
-            return null;
-        }
+        return (T)panelDic[typeof(T).Name];
     }
 }
 

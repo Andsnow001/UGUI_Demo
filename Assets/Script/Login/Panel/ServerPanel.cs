@@ -17,14 +17,14 @@ public class ServerPanel : Basepanel
     {
         btnBack.onClick.AddListener(() =>
         {
-            if(LoginMgr.LoginData.isAutoLogin == true)
+            if (LoginMgr.LoginData.isAutoLogin)
             {
                 LoginMgr.LoginData.isAutoLogin = false;
+                LoginMgr.Instance.SaveLoginData();
             }
-            //显示登陆面板
-            LoginPanel loginPanel = UIManager.Instance.ShowPanel<LoginPanel>();
-            //隐藏当前面板
+
             UIManager.Instance.HidePanel<ServerPanel>(false);
+            UIManager.Instance.ShowPanel<LoginPanel>();
         });
 
         btnStart.onClick.AddListener(() =>
@@ -35,6 +35,7 @@ public class ServerPanel : Basepanel
             UIManager.Instance.HidePanel<LoginBKPanel>(false);
             //进入游戏逻辑
             SceneManager.LoadScene("GameScene");
+            UIManager.Instance.ShowPanel<SettingPanel>();
 
         });
 
@@ -54,19 +55,15 @@ public class ServerPanel : Basepanel
     {
         base.Showme();
 
-        if (LoginMgr.LoginData.serverId == -1)
+        ServerInfo server = LoginMgr.Instance.SelectedServer;
+        if (server == null)
         {
-            //没有选择过服务器，直接进入选服务器面板
+            // 没有有效的区服选择时重新选服。
             UIManager.Instance.HidePanel<ServerPanel>(false);
-            ChooseServerPanel cSPanel = UIManager.Instance.ShowPanel<ChooseServerPanel>();
+            UIManager.Instance.ShowPanel<ChooseServerPanel>();
             return;
         }
-        else
-        {
-           
 
-            //更新选择的服务器
-            txtName.text = LoginMgr.LoginData.serverId+1 + " 区 " + LoginMgr.Instance.ServerData[LoginMgr.LoginData.serverId ].name;
-        }
+        txtName.text = $"{server.id} 区 {server.name}";
     }
 }

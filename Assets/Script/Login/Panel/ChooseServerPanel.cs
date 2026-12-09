@@ -54,9 +54,9 @@ public class ChooseServerPanel : Basepanel
         base.Showme();
 
         //显示上一次登陆的服务器
-        if (LoginMgr.LoginData.serverId > 0)
+        ServerInfo info = LoginMgr.Instance.SelectedServer;
+        if (info != null)
         {
-            ServerInfo info = LoginMgr.Instance.ServerData[LoginMgr.LoginData.serverId ];
             txtLastLogin.text = info.id.ToString() + " 区 " + info.name;
 
             //改变状态图片
@@ -96,9 +96,14 @@ public class ChooseServerPanel : Basepanel
             imageState.gameObject.SetActive(false);
         }
 
-        //更新选择的服务器
-        updatePanel(1, 5 < LoginMgr.Instance.ServerData.Count ? 5 : LoginMgr.Instance.ServerData.Count);
+        int serverCount = LoginMgr.Instance.ServerData.Count;
+        if (serverCount == 0)
+        {
+            txtRange.text = "暂无服务器";
+            return;
+        }
 
+        updatePanel(1, Mathf.Min(5, serverCount));
 
     }
 

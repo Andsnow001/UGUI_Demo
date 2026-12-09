@@ -42,8 +42,8 @@ public class RegisterPanel : Basepanel
             {
                 //注册成功，返回登陆面板
                 UIManager.Instance.HidePanel<RegisterPanel>(false);
-                LoginPanel loginPanel = UIManager.Instance.ShowPanel<LoginPanel>();
                 LoginMgr.Instance.ClearLoginData();
+                LoginPanel loginPanel = UIManager.Instance.ShowPanel<LoginPanel>();
                 loginPanel.SetInfo(userName, passWord);
                  
 
