@@ -5,7 +5,7 @@
 ## 实机演示
 
 <!-- 录屏发布后，在此添加可公开访问的视频链接和选服界面封面。 -->
-
+演示视频链接：https://www.bilibili.com/video/BV1vVCizHEYB/?spm_id_from=333.1387.list.card_archive.click&vd_source=2abd8cec91721cd78694829515ff05f6
 注册→ 登录 → 选服务器 → 查看区服状态和新服标记 → 选择 8 区「不死聚落」→ 重新打开选服页查看上次选择。
 
 ## Windows 试玩
